@@ -1,6 +1,5 @@
 when:
   - event: ["push", "pull_request"]
-    path: ["terraform/**", "kubernetes/**"]
 
 steps:
   - name: Secret scan
