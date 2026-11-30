@@ -64,7 +64,7 @@ steps:
               containers:
                 - name: image-puller
                   imagePullPolicy: Always
-                  image: $${IMAGE}
+                  image: $${CI_FORGE_HOST}/$${CI_REPO}/toolbox:latest
                   command: ["sh", "-c", "sleep infinity"]
                   securityContext:
                     allowPrivilegeEscalation: false
