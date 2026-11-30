@@ -10,14 +10,14 @@ steps:
       - DOMAIN=$${DOMAIN} mise exec -- envsubst -i .gitleaks.toml.tmpl -o .gitleaks.toml
       - mise exec -- gitleaks git --verbose --redact
 
-  - name: Terraform linting
+  - name: Lint terraform files
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
       - mise exec -- tflint --chdir=./terraform --recursive
     when:
       - path: "terraform/**"
 
-  - name: Cluster resources validation
+  - name: Validate cluster resources
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
       - >
@@ -32,9 +32,35 @@ steps:
     when:
       path: "kubernetes/**"
 
-  - name: Flux operator resources validation
+  - name: Validate flux-operator generated resources
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
       - mise exec -- flux-operator build rset -f ./kubernetes/flux-system/cluster/platform/rs.yaml | mise exec -- flux-schema validate -s ecosystem -v
     when:
       - path: "kubernetes/flux-system/cluster/platform/**"
+
+  - name: Build OCI artifact and push to registry
+    image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
+    commands:
+      - |
+        cat <<EOF > ~/.docker/config.json
+        {
+          "auths": {
+            "$${CI_FORGE_HOST}": {
+              "auth": "$${CI_FORGE_CREDENTIALS}"
+            }
+          }
+        }
+        EOF
+      - >
+        flux push artifact oci://$${CI_FORGE_HOST}/$${CI_REPO}/source:latest
+        --path="./kubernetes"
+        --source="$(git config --get remote.origin.url)"
+        --revision="$(git branch --show-current)@sha1:$(git rev-parse HEAD)"
+    backend_options:
+      kubernetes:
+        secrets:
+          - name: woodpecker
+            key: ci-forge-credentials
+            target:
+              env: CI_FORGE_CREDENTIALS
