@@ -1,5 +1,6 @@
 [tools]
 envsubst = "1.4.3"
+flux2 = "2.10.1"
 flux-operator = "0.62.1"
 gitleaks = "8.30.1"
 "github:fluxcd/flux-schema" = "0.17.0"
