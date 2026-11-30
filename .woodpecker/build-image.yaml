@@ -5,7 +5,7 @@ when:
         ".mise/config.ci.toml",
         ".mise/mise.ci.lock",
         ".mise/Dockerfile",
-        ".woodpecker/ci-image.yaml",
+        ".woodpecker/build-image.yaml",
       ]
 
 steps:
