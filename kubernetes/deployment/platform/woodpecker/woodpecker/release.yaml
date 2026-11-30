@@ -39,7 +39,7 @@ spec:
             secretKeyRef:
               name: woodpecker
               key: woodpecker-forgejo-secret
-        WOODPECKER_ENVIRONMENT: "IMAGE:forgejo.${DOMAIN}:9003/insert-generic-name/clusterfuck/toolbox:latest,DOMAIN:${DOMAIN}" #Remove :9003 once HTTPS is set
+        WOODPECKER_ENVIRONMENT: "IMAGE:$${CI_FORGE_HOST}/$${CI_REPO}/toolbox:latest,DOMAIN:${DOMAIN}"
       serviceAccount:
         create: true
       securityContext:
