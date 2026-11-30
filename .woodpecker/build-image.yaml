@@ -27,7 +27,7 @@ steps:
         --dockerfile=.mise/Dockerfile
         --context=dir://$${CI_WORKSPACE}/.mise
         --destination=$${CI_FORGE_HOST}/$${CI_REPO}/toolbox:latest
-        --build-arg "CI_WORKSPACE=${{CI_WORKSPACE}}"
+        --build-arg "CI_WORKSPACE=$${CI_WORKSPACE}"
     backend_options:
       kubernetes:
         secrets:
