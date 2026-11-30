@@ -41,18 +41,8 @@ steps:
   - name: Build OCI artifact and push to registry
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
-      - |
-        cat <<EOF > ~/.docker/config.json
-        {
-          "auths": {
-            "$${CI_FORGE_HOST}": {
-              "auth": "$${CI_FORGE_CREDENTIALS}"
-            }
-          }
-        }
-        EOF
+      - echo $${CI_FORGE_CREDENTIALS} | docker login $${CI_FORGE_HOST} --username $${CI_REPO_OWNER} --password-stdin
       - >
-        git config --global --add safe.directory $${CI_WORKSPACE}
         mise exec -- flux push artifact oci://$${CI_FORGE_HOST}/$${CI_REPO}/source:latest
         --path="./kubernetes"
         --source="$(git config --get remote.origin.url)"
