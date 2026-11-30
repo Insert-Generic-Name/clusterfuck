@@ -16,7 +16,7 @@ COPY config.ci.toml mise.ci.lock .mise/
 ENV MISE_ENV="ci"
 
 RUN addgroup -S -g 1000 mise && \
-    adduser -S -D -u 1000 -G mise mise && \
+    adduser -S -D -m -u 1000 -G mise mise && \
     chown -R mise:mise .
 
 USER mise
