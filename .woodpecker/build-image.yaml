@@ -12,16 +12,7 @@ steps:
   - name: Build & push image to registry
     image: ghcr.io/osscontainertools/kaniko:v1.29.1-debug # Main image lacks a shell
     commands:
-      - |
-        cat <<EOF > /kaniko/.docker/config.json
-        {
-          "auths": {
-            "$${CI_FORGE_HOST}": {
-              "auth": "$${CI_FORGE_CREDENTIALS}"
-            }
-          }
-        }
-        EOF
+      - /kaniko/executor login ${CI_FORGE_HOST} -u ${CI_REPO_OWNER} -p ${CI_FORGE_CREDENTIALS}
       - >
         /kaniko/executor
         --dockerfile=.mise/Dockerfile
