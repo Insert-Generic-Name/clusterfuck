@@ -43,7 +43,7 @@ steps:
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
       - |
-        cat <<EOF > ~/.docker/config.json
+        cat <<EOF > .docker.json
         {
           "auths": {
             "$${CI_FORGE_HOST}": {
@@ -53,10 +53,13 @@ steps:
         }
         EOF
       - >
+        DOCKER_CONFIG=.docker.json
         mise exec -- flux push artifact oci://$${CI_FORGE_HOST}/$${CI_REPO}/source:latest
         --path="./kubernetes"
         --source="$(git config --get remote.origin.url)"
         --revision="$(git branch --show-current)@sha1:$(git rev-parse HEAD)"
+    when:
+      path: "kubernetes/**"
     backend_options:
       kubernetes:
         secrets:
