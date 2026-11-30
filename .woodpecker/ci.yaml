@@ -1,6 +1,12 @@
 when:
   - event: ["push", "pull_request"]
 
+clone:
+  git:
+    image: woodpeckerci/plugin-git
+    settings:
+      safe-directory: $CI_WORKSPACE
+
 steps:
   - depends_on: [] # Enable parallel execution
     name: Secret scan
