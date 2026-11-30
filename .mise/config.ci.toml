@@ -1,4 +1,5 @@
 [tools]
+docker-cli = "29.10.1"
 envsubst = "1.4.3"
 flux2 = "2.10.1"
 flux-operator = "0.62.1"
