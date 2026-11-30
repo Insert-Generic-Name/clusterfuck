@@ -1,5 +1,7 @@
 FROM alpine:3.24
 
+ARG CI_WORKSPACE
+
 ARG MISE_VERSION=v2026.11.12
 
 # mise must be installed inside $PATH
@@ -21,4 +23,5 @@ RUN addgroup -S -g 1000 mise && \
 
 USER mise
 
-RUN mise trust && mise install --locked --verbose
+RUN mise trust && mise install --locked --verbose && \
+    git config --global --add safe.directory ${CI_WORKSPACE}

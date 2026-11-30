@@ -6,7 +6,6 @@ steps:
     name: Secret scan
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
-      - ls -l
       - DOMAIN=$${DOMAIN} mise exec -- envsubst -i .gitleaks.toml.tmpl -o .gitleaks.toml
       - mise exec -- gitleaks git --verbose --redact
 
