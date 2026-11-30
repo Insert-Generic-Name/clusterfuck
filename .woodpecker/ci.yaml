@@ -8,6 +8,7 @@ steps:
     commands:
       - git config --global --add safe.directory $${CI_WORKSPACE}
       - DOMAIN=$${DOMAIN} mise exec -- envsubst -i .gitleaks.toml.tmpl -o .gitleaks.toml
+      - cat .gitleaks.toml
       - mise exec -- gitleaks git --verbose --redact
 
   - name: Terraform linting
