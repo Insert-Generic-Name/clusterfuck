@@ -53,7 +53,7 @@ steps:
         }
         EOF
       - >
-        flux push artifact oci://$${CI_FORGE_HOST}/$${CI_REPO}/source:latest
+        mise exec -- flux push artifact oci://$${CI_FORGE_HOST}/$${CI_REPO}/source:latest
         --path="./kubernetes"
         --source="$(git config --get remote.origin.url)"
         --revision="$(git branch --show-current)@sha1:$(git rev-parse HEAD)"
