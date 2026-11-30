@@ -11,14 +11,14 @@ steps:
       - mise exec -- gitleaks git --verbose --redact
 
   - name: Terraform linting
-    image: ${IMAGE}
+    image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
       - mise exec -- tflint --chdir=./terraform --recursive
     when:
       - path: "terraform/**"
 
   - name: Cluster resources validation
-    image: ${IMAGE}
+    image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
       - >
         mise exec -- flate build all |
@@ -33,7 +33,7 @@ steps:
       path: "kubernetes/**"
 
   - name: Flux operator resources validation
-    image: ${IMAGE}
+    image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
       - mise exec -- flux-operator build rset -f ./kubernetes/flux-system/cluster/platform/rs.yaml | mise exec -- flux-schema validate -s ecosystem -v
     when:

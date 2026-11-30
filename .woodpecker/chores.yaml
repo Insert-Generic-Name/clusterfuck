@@ -10,7 +10,7 @@ clone:
 
 steps:
   - name: Secret scanning git wide
-    image: ${IMAGE}
+    image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
       - git config --global --add safe.directory $${CI_WORKSPACE}
       - mise exec -- gitleaks git --verbose --redact
