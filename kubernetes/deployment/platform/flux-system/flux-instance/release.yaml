@@ -17,7 +17,7 @@ spec:
         - notification-controller
       sync:
         kind: OCIRepository
-        url: "oci://forgejo.${DOMAIN}:9003/insert-generic-name/clusterfuck/source:latest"
+        url: "oci://forgejo.${DOMAIN}:9003/insert-generic-name/clusterfuck/source"
         ref: latest
         path: ./flux-system/cluster/platform
         interval: 1m
