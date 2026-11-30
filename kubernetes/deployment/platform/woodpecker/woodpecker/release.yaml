@@ -39,7 +39,7 @@ spec:
             secretKeyRef:
               name: woodpecker
               key: woodpecker-forgejo-secret
-        WOODPECKER_ENVIRONMENT: "IMAGE:$${CI_FORGE_HOST}/$${CI_REPO}/toolbox:latest,DOMAIN:${DOMAIN}"
+        WOODPECKER_ENVIRONMENT: "IMAGE:${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest,DOMAIN:${DOMAIN}"
       serviceAccount:
         create: true
       securityContext:
