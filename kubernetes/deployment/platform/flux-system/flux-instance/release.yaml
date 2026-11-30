@@ -16,8 +16,8 @@ spec:
         - helm-controller
         - notification-controller
       sync:
-        kind: GitRepository
-        url: https://github.com/Insert-Generic-Name/homelab
-        ref: refs/heads/main
-        path: ./kubernetes/flux-system/cluster/platform
+        kind: OCIRepository
+        url: "oci://forgejo.${DOMAIN}:9003/insert-generic-name/clusterfuck/source:latest"
+        ref: latest
+        path: ./flux-system/cluster/platform
         interval: 1m
