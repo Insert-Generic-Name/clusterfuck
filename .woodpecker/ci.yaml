@@ -1,18 +1,12 @@
 when:
   - event: ["push", "pull_request"]
 
-clone:
-  git:
-    image: woodpeckerci/plugin-git
-    settings:
-      safe-directory: $CI_WORKSPACE
-
 steps:
   - depends_on: [] # Enable parallel execution
     name: Secret scan
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
-      - git config --global --add safe.directory $${CI_WORKSPACE}
+      - ls -l
       - DOMAIN=$${DOMAIN} mise exec -- envsubst -i .gitleaks.toml.tmpl -o .gitleaks.toml
       - mise exec -- gitleaks git --verbose --redact
 
@@ -49,7 +43,7 @@ steps:
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
       - |
-        cat <<EOF > .docker.json
+        cat <<EOF > ~/.docker/config.json
         {
           "auths": {
             "$${CI_FORGE_HOST}": {
@@ -59,7 +53,7 @@ steps:
         }
         EOF
       - >
-        DOCKER_CONFIG=.docker.json
+        git config --global --add safe.directory $${CI_WORKSPACE}
         mise exec -- flux push artifact oci://$${CI_FORGE_HOST}/$${CI_REPO}/source:latest
         --path="./kubernetes"
         --source="$(git config --get remote.origin.url)"
