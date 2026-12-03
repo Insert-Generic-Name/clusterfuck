@@ -3,10 +3,11 @@
 *.iso
 *.tfstate
 *.tfstate.*
+.terraform
 *.gitleaks.toml
 *.gitleaks.toml.*
 !.gitleaks.toml.tmpl
-.terraform
+cosign.*
 kubeconfig
 kubeconfig.*
 omniconfig
