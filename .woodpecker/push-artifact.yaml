@@ -10,6 +10,8 @@ steps:
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
       - echo $${REGISTRY_CREDENTIALS} | mise exec -- docker login ghcr.io --username Insert-Generic-Name --password-stdin
+      - echo $${COSIGN_PRIVATE_KEY} > cosign.key
+      - cat cosign.key
       - >
         #!/usr/bin/env bash
         set -euo pipefail
@@ -24,9 +26,6 @@ steps:
                 --output json | \
                 mise exec -- jq -r '. | .repository + "@" + .digest')
 
-        echo $${COSIGN_PRIVATE_KEY} > cosign.key
-        ls | grep cosign.key
-        cat cosign.key
         mise exec -- cosign sign --yes --key cosign.key "$${digest_url}"
     backend_options:
       kubernetes:
