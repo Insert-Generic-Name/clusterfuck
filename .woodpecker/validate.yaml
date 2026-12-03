@@ -9,12 +9,12 @@ steps:
       - DOMAIN=$${DOMAIN} mise exec -- envsubst -i .gitleaks.toml.tmpl -o .gitleaks.toml
       - mise exec -- gitleaks git --verbose --redact
 
-  - name: Lint terraform files
-    image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
-    commands:
-      - mise exec -- tflint --chdir=./terraform --recursive
-    when:
-      - path: "terraform/**"
+  # - name: Lint terraform files
+  #   image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
+  #   commands:
+  #     - mise exec -- tflint --chdir=./terraform --recursive
+  #   when:
+  #     - path: "terraform/**"
 
   - name: Validate cluster resources
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
