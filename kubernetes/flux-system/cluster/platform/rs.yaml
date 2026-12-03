@@ -175,7 +175,7 @@ spec:
         kind: OCIRepository
         name: flux-system
         namespace: flux-system
-      path: ./kubernetes/deployment/platform/<< inputs.namespace >>/<< inputs.name >>
+      path: ./deployment/platform/<< inputs.namespace >>/<< inputs.name >>
       targetNamespace: << inputs.namespace >>
       postBuild:
         substituteFrom:
