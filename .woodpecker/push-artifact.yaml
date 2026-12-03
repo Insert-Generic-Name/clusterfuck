@@ -16,15 +16,13 @@ steps:
 
         export COSIGN_PASSWORD=""
 
-        echo $${REGISTRY_CREDENTIALS} | docker login ghcr.io --username Insert-Generic-Name --password-stdin
-
-        digest_url=$(flux push artifact \
+        digest_url=$(mise exec -- flux push artifact \
                 oci://ghcr.io/insert-generic-name/source:latest \
                 --source="$(git config --get remote.origin.url)" \
                 --revision="$(git branch --show-current)@sha1:$(git rev-parse HEAD)" \
                 --path="./kubernetes" \
                 --output json | \
-                jq -r '. | .repository + "@" + .digest')
+                mise exec -- jq -r '. | .repository + "@" + .digest')
 
         echo $${COSIGN_PRIVATE_KEY} > cosign.key
 
