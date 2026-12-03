@@ -17,7 +17,8 @@ spec:
         - notification-controller
       sync:
         kind: OCIRepository
-        url: "oci://forgejo.${DOMAIN}:9003/insert-generic-name/clusterfuck/source"
+        url: "oci://ghcr.io/insert-generic-name/source"
         ref: latest
         path: ./flux-system/cluster/platform
+        pullSecret: "registry-auth"
         interval: 1m
