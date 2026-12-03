@@ -11,7 +11,6 @@ steps:
     commands:
       - echo $${REGISTRY_CREDENTIALS} | mise exec -- docker login ghcr.io --username Insert-Generic-Name --password-stdin
       - printf '%s' "$${COSIGN_PRIVATE_KEY}" > cosign.key
-      - cat cosign.key
       - >
         #!/usr/bin/env bash
         set -euo pipefail
