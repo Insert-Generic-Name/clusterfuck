@@ -24,8 +24,7 @@ steps:
                 --output json | \
                 mise exec -- jq -r '. | .repository + "@" + .digest')
 
-        echo $${COSIGN_PRIVATE_KEY} > cosign.key
-        cat cosign.key
+        echo $${COSIGN_PRIVATE_KEY}
         mise exec -- cosign sign --yes --key cosign.key "$${digest_url}"
     backend_options:
       kubernetes:
