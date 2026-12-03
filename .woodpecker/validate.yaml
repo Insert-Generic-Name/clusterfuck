@@ -1,5 +1,5 @@
 when:
-  - event: ["push", "pull_request"]
+  - event: ["push", "pull_request", "manual"]
 
 steps:
   - depends_on: [] # Enable parallel execution
@@ -37,22 +37,3 @@ steps:
       - mise exec -- flux-operator build rset -f ./kubernetes/flux-system/cluster/platform/rs.yaml | mise exec -- flux-schema validate -s ecosystem -v
     when:
       - path: "kubernetes/flux-system/cluster/platform/**"
-
-  - name: Build OCI artifact and push to registry
-    image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
-    commands:
-      - echo $${CI_FORGE_CREDENTIALS} | mise exec -- docker login $${CI_FORGE_HOST} --username $${CI_REPO_OWNER} --password-stdin
-      - >
-        mise exec -- flux push artifact oci://$${CI_FORGE_HOST}/$${CI_REPO}/source:latest
-        --path="./kubernetes"
-        --source="$(git config --get remote.origin.url)"
-        --revision="$(git branch --show-current)@sha1:$(git rev-parse HEAD)"
-    when:
-      path: "kubernetes/**"
-    backend_options:
-      kubernetes:
-        secrets:
-          - name: woodpecker
-            key: ci-forge-credentials
-            target:
-              env: CI_FORGE_CREDENTIALS

@@ -1,0 +1,42 @@
+when:
+  - event: ["push", "pull_request", "manual"]
+    path: "kubernetes/**"
+
+depends_on:
+  - name: validate
+
+steps:
+  - name: Build OCI artifact and push to registry
+    image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
+    commands:
+      - echo $${REGISTRY_CREDENTIALS} | mise exec -- docker login ghcr.io --username Insert-Generic-Name --password-stdin
+      - >
+        #!/usr/bin/env bash
+        set -euo pipefail
+
+        export COSIGN_PASSWORD=""
+
+        echo $${REGISTRY_CREDENTIALS} | docker login ghcr.io --username Insert-Generic-Name --password-stdin
+
+        digest_url=$(flux push artifact \
+                oci://ghcr.io/insert-generic-name/source:latest \
+                --source="$(git config --get remote.origin.url)" \
+                --revision="$(git branch --show-current)@sha1:$(git rev-parse HEAD)" \
+                --path="./kubernetes" \
+                --output json | \
+                jq -r '. | .repository + "@" + .digest')
+
+        echo $${COSIGN_PRIVATE_KEY} > cosign.key
+
+        cosign sign --yes --key cosign.key "${digest_url}"
+    backend_options:
+      kubernetes:
+        secrets:
+          - name: woodpecker
+            key: ci-registry-credentials
+            target:
+              env: REGISTRY_CREDENTIALS
+          - name: woodpecker
+            key: ci-cosign-privatekey
+            target:
+              env: COSIGN_PRIVATE_KEY
