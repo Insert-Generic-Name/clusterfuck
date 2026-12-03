@@ -172,7 +172,7 @@ spec:
       prune: << get inputs "prune" | default true >>
       deletionPolicy: WaitForTermination
       sourceRef:
-        kind: GitRepository
+        kind: OCIRepository
         name: flux-system
         namespace: flux-system
       path: ./kubernetes/deployment/platform/<< inputs.namespace >>/<< inputs.name >>
