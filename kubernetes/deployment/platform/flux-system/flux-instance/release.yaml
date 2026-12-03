@@ -22,3 +22,18 @@ spec:
         path: ./flux-system/cluster/platform
         pullSecret: "registry-auth"
         interval: 1m
+      kustomize:
+        patches:
+          - patch: |-
+              apiVersion: source.toolkit.fluxcd.io/v1
+              kind: OCIRepository
+              metadata:
+                name: flux-system
+              spec:
+                verify:
+                  provider: cosign
+                  secretRef:
+                    name: cosign-pubkey
+            target:
+              kind: OCIRepository
+              name: flux-system
