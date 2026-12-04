@@ -13,3 +13,6 @@ mod s2 './bootstrap/mod.just'
 [private]
 log lvl msg *args:
     gum log -s -l "{{ lvl }}" "{{ msg }}" {{ args }}
+
+apply:
+    ./zz-slop/sys-boot.sh
