@@ -216,53 +216,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/fluxcd/flux2/releases/download/v2.10.1/flux_2.10.1_windows_amd64.zip"
 url_api = "https://api.github.com/repos/fluxcd/flux2/releases/assets/771871019"
 
-[[tools."github:fluxcd/flux-schema"]]
-version = "0.17.0"
-backend = "github:fluxcd/flux-schema"
-specifiers = ["0.17.0"]
-
-[tools."github:fluxcd/flux-schema"."platforms.linux-arm64"]
-checksum = "sha256:305a717fc4bcdff3e117aa269e7d6f8224db98c399b5db7ac1cd7da02960db2f"
-url = "https://github.com/fluxcd/flux-schema/releases/download/v0.17.0/flux-schema_0.17.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/fluxcd/flux-schema/releases/assets/669586365"
-provenance = "github-attestations"
-
-[tools."github:fluxcd/flux-schema"."platforms.linux-arm64-musl"]
-checksum = "sha256:305a717fc4bcdff3e117aa269e7d6f8224db98c399b5db7ac1cd7da02960db2f"
-url = "https://github.com/fluxcd/flux-schema/releases/download/v0.17.0/flux-schema_0.17.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/fluxcd/flux-schema/releases/assets/669586365"
-provenance = "github-attestations"
-
-[tools."github:fluxcd/flux-schema"."platforms.linux-x64"]
-checksum = "sha256:d9a429f6c1c5fe687a1eee25a0c130e4d7abbc560d497a4ee9054ef4dff621ee"
-url = "https://github.com/fluxcd/flux-schema/releases/download/v0.17.0/flux-schema_0.17.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/fluxcd/flux-schema/releases/assets/669586366"
-provenance = "github-attestations"
-
-[tools."github:fluxcd/flux-schema"."platforms.linux-x64-musl"]
-checksum = "sha256:d9a429f6c1c5fe687a1eee25a0c130e4d7abbc560d497a4ee9054ef4dff621ee"
-url = "https://github.com/fluxcd/flux-schema/releases/download/v0.17.0/flux-schema_0.17.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/fluxcd/flux-schema/releases/assets/669586366"
-provenance = "github-attestations"
-
-[tools."github:fluxcd/flux-schema"."platforms.macos-arm64"]
-checksum = "sha256:f98afcba4ef7a135d967c1e724645bdd4fc49aa579ebe85149aa9daab79c9098"
-url = "https://github.com/fluxcd/flux-schema/releases/download/v0.17.0/flux-schema_0.17.0_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/fluxcd/flux-schema/releases/assets/669586364"
-provenance = "github-attestations"
-
-[tools."github:fluxcd/flux-schema"."platforms.macos-x64"]
-checksum = "sha256:991099f2ebdfca60a5d9d4a64578d0259dfcda2ac388fb0a698ee31950f04e81"
-url = "https://github.com/fluxcd/flux-schema/releases/download/v0.17.0/flux-schema_0.17.0_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/fluxcd/flux-schema/releases/assets/669586369"
-provenance = "github-attestations"
-
-[tools."github:fluxcd/flux-schema"."platforms.windows-x64"]
-checksum = "sha256:c9a91b50f2d26ca5458fc6778b3f207cca50f5f32571ed85c5288a04d83e7a33"
-url = "https://github.com/fluxcd/flux-schema/releases/download/v0.17.0/flux-schema_0.17.0_windows_amd64.zip"
-url_api = "https://api.github.com/repos/fluxcd/flux-schema/releases/assets/669586408"
-provenance = "github-attestations"
-
 [[tools."github:home-operations/flate"]]
 version = "0.8.2"
 backend = "github:home-operations/flate"
