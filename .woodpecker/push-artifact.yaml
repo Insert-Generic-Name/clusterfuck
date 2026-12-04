@@ -15,9 +15,12 @@ steps:
         #!/usr/bin/env bash
         set -euo pipefail
 
-        export COSIGN_PASSWORD=""
+        DIR=$(mktemp -d)
 
-        digest_url=$(mise exec -- flux push artifact \
+        printf '%s' "$${COSIGN_PRIVATE_KEY}" > $${DIR}/cosign.key
+
+
+        DIGEST=$(mise exec -- flux push artifact \
                 oci://ghcr.io/insert-generic-name/source:latest \
                 --source="$(git config --get remote.origin.url)" \
                 --revision="$(git branch --show-current)@sha1:$(git rev-parse HEAD)" \
@@ -25,7 +28,7 @@ steps:
                 --output json | \
                 mise exec -- jq -r '. | .repository + "@" + .digest')
 
-        mise exec -- cosign sign --yes --key cosign.key "$${digest_url}"
+        COSIGN_PASSWORD="" mise exec -- cosign sign --yes --key $${DIR}/cosign.key "$${DIGEST}"
     backend_options:
       kubernetes:
         secrets:
