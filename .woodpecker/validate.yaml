@@ -34,6 +34,14 @@ steps:
   - name: Validate flux-operator generated resources
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
-      - mise exec -- flux-operator build rset -f ./kubernetes/flux-system/cluster/platform/rs.yaml | mise exec -- flux-schema validate -s ecosystem -v
+      - >
+        mise exec -- flux-operator build rset -f ./kubernetes/flux-system/cluster/platform/rs.yaml |
+        mise exec -- kubeconform
+        -verbose
+        -output "pretty"
+        -summary
+        -strict
+        -schema-location default
+        -schema-location 'https://k8s-schemas.home-operations.com/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json'
     when:
       - path: "kubernetes/flux-system/cluster/platform/**"
