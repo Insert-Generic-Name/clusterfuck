@@ -177,10 +177,6 @@ spec:
         namespace: flux-system
       path: ./deployment/platform/<< inputs.namespace >>/<< inputs.name >>
       targetNamespace: << inputs.namespace >>
-      postBuild:
-        substituteFrom:
-          - kind: Secret
-            name: domain
       patches:
         - patch: |-
             apiVersion: helm.toolkit.fluxcd.io/v2
