@@ -9,7 +9,7 @@ steps:
   - name: Build OCI artifact and push to registry
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
-      - echo $${REGISTRY_CREDENTIALS} | mise exec -- docker login ghcr.io --username Insert-Generic-Name --password-stdin && rm ~/.docker/config.json
+      - echo $${REGISTRY_CREDENTIALS} | mise exec -- docker login ghcr.io --username Insert-Generic-Name --password-stdin
       - |
         DIR=$(mktemp -d)
 
