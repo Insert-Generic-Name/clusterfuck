@@ -7,7 +7,7 @@
 *.gitleaks.toml
 *.gitleaks.toml.*
 !.gitleaks.toml.tmpl
-mise.local.toml
+mise.local.*
 cosign.*
 kubeconfig
 kubeconfig.*
