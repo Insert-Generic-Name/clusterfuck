@@ -28,7 +28,7 @@ steps:
               env: CI_FORGE_CREDENTIALS
 
   - name: Run image puller
-    image: alpine:3.22
+    image: alpine:3.25
     commands:
       - apk add --no-cache kubectl
       - |
