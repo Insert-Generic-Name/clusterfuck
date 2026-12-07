@@ -1,3 +1,47 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json"
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices",
+    ":timezone(Europe/Madrid)",
+  ],
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "addLabels": [
+        "type/major"
+      ],
+      "automerge": false
+    },
+    {
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "addLabels": [
+        "type/minor"
+      ],
+      "automerge": true
+    },
+    {
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "addLabels": [
+        "type/patch"
+      ],
+      "automerge": true
+    },
+    {
+      "matchUpdateTypes": [
+        "pinDigest",
+        "digest"
+      ],
+      "addLabels": [
+        "type/digest"
+      ],
+      "automerge": true
+    }
+  ]
 }
