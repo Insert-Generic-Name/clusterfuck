@@ -6,6 +6,7 @@
   ],
   "minimumReleaseAge": "3 days",
   "packageRules": [
+    // Major updates
     {
       "matchUpdateTypes": [
         "major"
@@ -15,6 +16,7 @@
       ],
       "automerge": false
     },
+    // Minor updates
     {
       "matchUpdateTypes": [
         "minor"
@@ -24,6 +26,7 @@
       ],
       "automerge": true
     },
+    // Patch updates
     {
       "matchUpdateTypes": [
         "patch"
@@ -33,16 +36,21 @@
       ],
       "automerge": true
     },
+    // Other updates
     {
       "matchUpdateTypes": [
+        "pin",
         "pinDigest",
-        "digest"
+        "digest",
+        "lockFileMaintenance",
+        "lockfileUpdate"
       ],
       "addLabels": [
-        "type/digest"
+        "type/other"
       ],
       "automerge": true
     },
+    // Group settings
     {
       "matchFileNames": [
         "**/config.ci.toml",
