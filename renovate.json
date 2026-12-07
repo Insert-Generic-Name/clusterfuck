@@ -42,6 +42,13 @@
         "type/digest"
       ],
       "automerge": true
+    },
+    {
+      "matchFileNames": [
+        "config.ci.toml",
+        "mise.ci.lock"
+      ],
+      "groupName": "mise"
     }
   ]
 }
