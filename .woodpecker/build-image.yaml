@@ -1,6 +1,5 @@
 when:
   - event: ["push", "manual"]
-    branch: main
     path:
       [
         ".mise/config.ci.toml",
