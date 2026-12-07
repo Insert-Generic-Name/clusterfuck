@@ -45,8 +45,8 @@
     },
     {
       "matchFileNames": [
-        "config.ci.toml",
-        "mise.ci.lock"
+        "**/config.ci.toml",
+        "**/mise.ci.lock"
       ],
       "groupName": "mise"
     }
