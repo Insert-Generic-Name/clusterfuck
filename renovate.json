@@ -52,11 +52,13 @@
     },
     // Group settings
     {
-      "matchFileNames": [
-        "**/config.ci.toml",
-        "**/mise.ci.lock"
+      "matchManagers": [
+        "mise"
       ],
-      "groupName": "mise"
+      "groupName": "mise",
+      "addLabels": [
+        "type/mise"
+      ]
     }
   ]
 }
