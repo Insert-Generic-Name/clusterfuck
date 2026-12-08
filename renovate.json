@@ -4,12 +4,6 @@
     "config:best-practices",
     ":timezone(Europe/Madrid)",
   ],
-  "lockFileMaintenance": {
-    "enabled": true,
-    "schedule": [
-      "at any time"
-    ],
-  },
   "minimumReleaseAge": "3 days",
   "packageRules": [
     // Major updates
