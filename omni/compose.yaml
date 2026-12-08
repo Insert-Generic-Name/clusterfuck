@@ -1,7 +1,7 @@
 services:
   omni:
     container_name: omni
-    image: ghcr.io/siderolabs/omni:v1.11.0
+    image: ghcr.io/siderolabs/omni:v1.11.0@sha256:746c3298864ca7cb0da280fa1bfb08711df7c6ebe56085cde175541eef89540c
     restart: unless-stopped
     network_mode: host
     depends_on:
@@ -19,7 +19,7 @@ services:
 
   dex:
     container_name: dex
-    image: ghcr.io/dexidp/dex:v2.41.1
+    image: ghcr.io/dexidp/dex:v2.41.1@sha256:bc7cfce7c17f52864e2bb2a4dc1d2f86a41e3019f6d42e81d92a301fad0c8a1d
     restart: unless-stopped
     network_mode: host
     depends_on:
@@ -31,7 +31,7 @@ services:
 
   caddy:
     container_name: caddy_omni
-    image: ghcr.io/caddy-dns/cloudflare:v0.2.4
+    image: ghcr.io/caddy-dns/cloudflare:v0.2.4@sha256:a875256c4a171d14cba5d8f727a9ad14ad42621997ce25565a9bc162d6cd8dfa
     restart: unless-stopped
     network_mode: host
     volumes:
