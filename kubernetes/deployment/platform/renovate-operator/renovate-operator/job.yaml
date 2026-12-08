@@ -4,7 +4,7 @@ metadata:
   name: renovate-operator
   namespace: renovate-operator
 spec:
-  schedule: "0 * * * *"
+  schedule: "*/5 * * * *"
   image: renovate/renovate:44
   secretRef: "renovate-operator"
   provider:
