@@ -14,7 +14,7 @@ concurrency:
 
 steps:
   - name: Build & push image to registry
-    image: ghcr.io/osscontainertools/kaniko:v1.29.1-debug # Main image lacks a shell
+    image: ghcr.io/osscontainertools/kaniko:v1.29.1-debug@sha256:ebc38a988e5aa1aaea99240e931aeeeff9d8e6bb5a0bd0e00eaf79973bf0a773 # Main image lacks a shell
     commands:
       - echo $${CI_FORGE_CREDENTIALS} | /kaniko/executor login $${CI_FORGE_HOST} -u $${CI_REPO_OWNER} --password-stdin
       - >
