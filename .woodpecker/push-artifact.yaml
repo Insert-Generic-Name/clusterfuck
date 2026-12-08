@@ -1,9 +1,13 @@
 when:
   - event: ["push", "manual"]
+    branch: main
     path: "kubernetes/**"
 
 depends_on:
   - name: validate
+
+concurrency:
+  limit: 1
 
 steps:
   - name: Build OCI artifact and push to registry
