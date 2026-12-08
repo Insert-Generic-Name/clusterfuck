@@ -8,37 +8,37 @@ backend = "aqua:a8m/envsubst"
 specifiers = ["1.4.3"]
 
 [tools.envsubst."platforms.linux-arm64"]
-checksum = "md5:6d4a9e5ea75525bff5cfc44c65030c95"
+checksum = "sha256:a0fa73ec3ff689fa522252fc6f23080566918b6dd3eb84252c4adf595a98c511"
 url = "https://github.com/a8m/envsubst/releases/download/v1.4.3/envsubst-Linux-arm64"
 url_api = "https://api.github.com/repos/a8m/envsubst/releases/assets/232842613"
 
 [tools.envsubst."platforms.linux-arm64-musl"]
-checksum = "md5:6d4a9e5ea75525bff5cfc44c65030c95"
+checksum = "sha256:a0fa73ec3ff689fa522252fc6f23080566918b6dd3eb84252c4adf595a98c511"
 url = "https://github.com/a8m/envsubst/releases/download/v1.4.3/envsubst-Linux-arm64"
 url_api = "https://api.github.com/repos/a8m/envsubst/releases/assets/232842613"
 
 [tools.envsubst."platforms.linux-x64"]
-checksum = "md5:f16bdc6948726c00d3d96908221464e1"
+checksum = "sha256:b6d2f0718a2de6b2108af40ded031ef664bb9e41e35a3b90864a7b436ea30650"
 url = "https://github.com/a8m/envsubst/releases/download/v1.4.3/envsubst-Linux-x86_64"
 url_api = "https://api.github.com/repos/a8m/envsubst/releases/assets/232842596"
 
 [tools.envsubst."platforms.linux-x64-musl"]
-checksum = "md5:f16bdc6948726c00d3d96908221464e1"
+checksum = "sha256:b6d2f0718a2de6b2108af40ded031ef664bb9e41e35a3b90864a7b436ea30650"
 url = "https://github.com/a8m/envsubst/releases/download/v1.4.3/envsubst-Linux-x86_64"
 url_api = "https://api.github.com/repos/a8m/envsubst/releases/assets/232842596"
 
 [tools.envsubst."platforms.macos-arm64"]
-checksum = "md5:d0060b1585156176354f96cd570a4cc1"
+checksum = "sha256:4a80df19bec14addab95e7bf93faee4e08094707bb160bb235ee1046f748650e"
 url = "https://github.com/a8m/envsubst/releases/download/v1.4.3/envsubst-Darwin-arm64"
 url_api = "https://api.github.com/repos/a8m/envsubst/releases/assets/232842595"
 
 [tools.envsubst."platforms.macos-x64"]
-checksum = "md5:f0c1f592bff9f2842b4bcf4d6e7aac10"
+checksum = "sha256:9e2ca77e16231f20162ecd0c0eed57e5056e036cfcf6f42289ab2b57b51547bf"
 url = "https://github.com/a8m/envsubst/releases/download/v1.4.3/envsubst-Darwin-x86_64"
 url_api = "https://api.github.com/repos/a8m/envsubst/releases/assets/232842616"
 
 [tools.envsubst."platforms.windows-x64"]
-checksum = "md5:e35ad08861db03c07b19ba782bb0d53e"
+checksum = "sha256:0087f228aca9f308dcc9e97ba3c8ffd0ea343cfc9451364840479a5bf41164be"
 url = "https://github.com/a8m/envsubst/releases/download/v1.4.3/envsubst.exe"
 url_api = "https://api.github.com/repos/a8m/envsubst/releases/assets/232842598"
 
