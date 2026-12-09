@@ -5,6 +5,7 @@
     ":timezone(Europe/Madrid)",
   ],
   "minimumReleaseAge": "3 days",
+  // Package rules
   "packageRules": [
     // Major updates
     {
@@ -59,6 +60,18 @@
       "addLabels": [
         "type/mise"
       ]
+    }
+  ],
+  // Custom Managers
+  "customManagers": [
+    // Flux operator rs inputs
+    {
+      "customType": "regex",
+      "managerFilePatterns": "**/rset.{yml,yaml}",
+      "matchStrings": [
+        "url:\\s*oci://(?<packageName>[^\\s]+)\\s*tag:\\s*(?<currentValue>[^\\s]+)"
+      ],
+      "datasourceTemplate": "docker"
     }
   ]
 }
