@@ -67,7 +67,7 @@
     // Flux operator rs inputs
     {
       "customType": "regex",
-      "managerFilePatterns": "**/rset.{yml,yaml}",
+      "managerFilePatterns": "**/rs.{yml,yaml}",
       "matchStrings": [
         "url:\\s*oci://(?<packageName>[^\\s]+)\\s*tag:\\s*(?<currentValue>[^\\s]+)"
       ],
