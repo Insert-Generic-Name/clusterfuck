@@ -67,7 +67,7 @@ spec:
       source:
         type: OCIRepository
         url: oci://docker.io/envoyproxy/gateway-helm
-        tag: 1.10.0
+        tag: 1.10.1
 
     - name: flux-operator
       namespace: flux-system
