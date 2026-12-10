@@ -88,7 +88,7 @@ spec:
       source:
         type: OCIRepository
         url: oci://code.forgejo.org/forgejo-helm/forgejo
-        tag: 17.1.5
+        tag: 17.3.3
 
     - name: woodpecker
       namespace: woodpecker
