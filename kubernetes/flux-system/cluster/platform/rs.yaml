@@ -19,8 +19,9 @@ spec:
 
     - name: traefik-oci
       namespace: default
-      url: oci://ghcr.io/traefik/helm
-      tag: 43.2.0
+      source:
+        url: oci://ghcr.io/traefik/helm
+        tag: 43.2.0
 
     - name: cilium
       namespace: kube-system
