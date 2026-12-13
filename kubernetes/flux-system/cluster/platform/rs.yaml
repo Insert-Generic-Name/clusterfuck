@@ -11,18 +11,6 @@ spec:
   # If the source is a HelmRepository, .inputs.name MUST be equal to the chart name.
   # Verify the chart name using $ helm search repo <<myrepo>>.
   inputs:
-    - name: traefik
-      namespace: default
-      source:
-        url: https://traefik.github.io/charts
-        tag: 43.2.0
-
-    - name: traefik-oci
-      namespace: default
-      source:
-        url: oci://ghcr.io/traefik/helm
-        tag: 43.2.0
-
     - name: cilium
       namespace: kube-system
       source:
