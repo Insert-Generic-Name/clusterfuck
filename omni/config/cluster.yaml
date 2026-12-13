@@ -2,9 +2,9 @@
 kind: Cluster
 name: talops
 kubernetes:
-  version: "v1.37.0"
+  version: "v1.37.4"
 talos:
-  version: "v1.14.0"
+  version: "v1.14.8"
 ---
 kind: ControlPlane
 machineClass:
