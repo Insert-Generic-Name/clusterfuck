@@ -58,20 +58,21 @@
       ],
       "groupName": "mise",
       "addLabels": [
-        "type/mise"
+        "area/mise"
       ]
     }
   ],
   // Custom Managers
   "customManagers": [
-    // Flux operator rs inputs
     {
       "customType": "regex",
+      "description": "Update sources in resourceset inputs",
       "managerFilePatterns": "**/rs.{yml,yaml}",
       "matchStrings": [
-        "url:\\s*oci://(?<packageName>[^\\s]+)\\s*tag:\\s*(?<currentValue>[^\\s]+)"
+        "-\\s*name:\\s*(?<name>[^\\s]+)[\\s\\S]*?namespace:\\s*(?<namespace>[^\\s]+)[\\s\\S]*?url:\\s*(?<source>oci|https)://(?<packageName>[^\\s]+)[\\s\\S]*?tag:\\s*(?<currentValue>[^\\s]+)"
       ],
-      "datasourceTemplate": "docker"
+      "datasourceTemplate": "{{#if (equals source 'oci')}}docker{{else}}helm{{/if}}",
+      "depNameTemplate": "{{namespace}}/{{name}}"
     }
   ]
 }
