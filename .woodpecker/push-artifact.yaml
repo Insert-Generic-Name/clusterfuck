@@ -21,7 +21,7 @@ steps:
 
         DIGEST=$(mise exec -- flux push artifact \
                 oci://ghcr.io/insert-generic-name/source:latest \
-                --source="$(git config --get remote.origin.url)" \
+                --source="forgejo.forgejo.svc.cluster.local" \
                 --revision="$(git branch --show-current)@sha1:$(git rev-parse HEAD)" \
                 --path="./kubernetes" \
                 --output json | \
