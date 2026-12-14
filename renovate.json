@@ -69,9 +69,9 @@
       "description": "Update sources in resourceset inputs",
       "managerFilePatterns": "**/rs.{yml,yaml}",
       "matchStrings": [
-        "-\\s*name:\\s*(?<name>[^\\s]+)[\\s\\S]*?namespace:\\s*(?<namespace>[^\\s]+)[\\s\\S]*?url:\\s*(?<source>oci|https)://(?<packageName>[^\\s]+)[\\s\\S]*?tag:\\s*(?<currentValue>[^\\s]+)"
+        "-\\s*name:\\s*(?<name>[^\\s]+)[\\s\\S]*?namespace:\\s*(?<namespace>[^\\s]+)[\\s\\S]*?url:\\s*oci://(?<packageName>[^\\s]+)[\\s\\S]*?tag:\\s*(?<currentValue>[^\\s]+)"
       ],
-      "datasourceTemplate": "{{#if (equals source 'oci')}}docker{{else}}helm{{/if}}",
+      "datasourceTemplate": "docker",
       "depNameTemplate": "{{namespace}}/{{name}}"
     }
   ]
