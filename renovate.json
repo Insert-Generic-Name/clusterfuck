@@ -124,7 +124,7 @@
         ".mise/Dockerfile"
       ],
       "matchStrings": [
-        "ARG\\s+MISE_VERSION=(?<currentValue>[^\\s]+)"
+        "ARG\\s+MISE_VERSION=v(?<currentValue>[^\\s]+)"
       ],
       "datasourceTemplate": "github-releases",
       "packageNameTemplate": "jdx/mise"
