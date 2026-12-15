@@ -56,12 +56,12 @@
     {
       "description": "Mise",
       "matchFileNames": [
-        "mise/**"
+        ".mise/**"
       ],
       "addLabels": [
         "area/mise"
       ],
-      "groupName": "area/mise" // Group all mise related packages
+      "groupName": "area/mise" // Group all mise related updates
     },
     {
       "description": "Kubernetes",
@@ -121,7 +121,7 @@
       "customType": "regex",
       "description": "Update mise script version in Dockerfile",
       "managerFilePatterns": [
-        "mise/Dockerfile"
+        ".mise/Dockerfile"
       ],
       "matchStrings": [
         "ARG\\s+MISE_VERSION=v(?<currentValue>[^\\s]+)"
