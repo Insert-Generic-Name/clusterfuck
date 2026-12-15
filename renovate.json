@@ -2,13 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:best-practices",
-    ":timezone(Europe/Madrid)",
+    ":timezone(Europe/Madrid)"
   ],
   "minimumReleaseAge": "3 days",
   // Package rules
   "packageRules": [
-    // Major updates
+    // Update types
     {
+      "description": "Major updates",
       "matchUpdateTypes": [
         "major"
       ],
@@ -17,8 +18,8 @@
       ],
       "automerge": false
     },
-    // Minor updates
     {
+      "description": "Minor updates",
       "matchUpdateTypes": [
         "minor"
       ],
@@ -27,8 +28,8 @@
       ],
       "automerge": true
     },
-    // Patch updates
     {
+      "description": "Patch updates",
       "matchUpdateTypes": [
         "patch"
       ],
@@ -37,8 +38,8 @@
       ],
       "automerge": true
     },
-    // Other updates
     {
+      "description": "Other updates",
       "matchUpdateTypes": [
         "pin",
         "pinDigest",
@@ -51,28 +52,93 @@
       ],
       "automerge": true
     },
-    // Group settings
+    // Area type
     {
-      "matchManagers": [
-        "mise"
+      "description": "Mise",
+      "matchFileNames": [
+        "mise/**"
       ],
-      "groupName": "mise",
       "addLabels": [
         "area/mise"
+      ],
+      "groupName": "area/mise"
+    },
+    {
+      "description": "Kubernetes",
+      "matchFileNames": [
+        "kubernetes/**"
+      ],
+      "addLabels": [
+        "area/kubernetes"
       ]
+    },
+    {
+      "description": "Omni",
+      "matchFileNames": [
+        "omni/**"
+      ],
+      "addLabels": [
+        "area/omni"
+      ],
+      "automerge": false // Explicitly disable automerge for all omni related updates
     }
   ],
+  // Built-in managers
+  "description": "Enable kubernetes manager",
+  "kubernetes": {
+    "managerFilePatterns": [
+      "kubernetes/**/*.yaml"
+    ]
+  },
   // Custom Managers
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Update sources in resourceset inputs",
-      "managerFilePatterns": "**/rs.{yml,yaml}",
+      "description": "Update OCIrepo urls in resourceset inputs",
+      "managerFilePatterns": [
+        "kubernetes/**/rs.yaml"
+      ],
       "matchStrings": [
         "-\\s*name:\\s*(?<name>[^\\s]+)[\\s\\S]*?namespace:\\s*(?<namespace>[^\\s]+)[\\s\\S]*?url:\\s*oci://(?<packageName>[^\\s]+)[\\s\\S]*?tag:\\s*(?<currentValue>[^\\s]+)"
       ],
       "datasourceTemplate": "docker",
       "depNameTemplate": "{{namespace}}/{{name}}"
+    },
+    {
+      "customType": "regex",
+      "description": "Allow Omni to upgrade cluster components",
+      "managerFilePatterns": [
+        "omni/config/cluster.yaml"
+      ],
+      "matchStrings": [
+        "(?<component>kubernetes|talos):\\s*version:\\s*\"(?<currentValue>[^\\s]+)\""
+      ],
+      "datasourceTemplate": "github-releases",
+      "packageNameTemplate": "{{#if (equals component 'kubernetes')}}kubernetes/kubernetes{{else}}siderolabs/talos{{/if}}"
+    },
+    {
+      "customType": "regex",
+      "description": "Update mise script version in Dockerfile",
+      "managerFilePatterns": [
+        "mise/Dockerfile"
+      ],
+      "matchStrings": [
+        "ARG\\s+MISE_VERSION=(?<currentValue>[^\\s]+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "packageNameTemplate": "jdx/mise"
     }
+    // {
+    //   "customType": "regex",
+    //   "description": "Update renovate images inside RenovateJob CRs",
+    //   "managerFilePatterns": [
+    //     "/(^|/)[Rr]enovate[Jj]ob\\.yaml$/",
+    //   ],
+    //   "matchStrings": [
+    //     "spec:[\\S\\s]*?image:\\s*(?<packageName>[^\\s]+):(?<currentValue>[^\\s]+)"
+    //   ],
+    //   "datasourceTemplate": "docker",
+    //   "depNameTemplate": "renovatejob image"
+    // }
   ]
 }
