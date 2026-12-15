@@ -61,7 +61,7 @@
       "addLabels": [
         "area/mise"
       ],
-      "groupName": "area/mise"
+      "groupName": "area/mise" // Group all mise related packages
     },
     {
       "description": "Kubernetes",
@@ -114,7 +114,8 @@
         "(?<component>kubernetes|talos):\\s*version:\\s*\"(?<currentValue>[^\\s]+)\""
       ],
       "datasourceTemplate": "github-releases",
-      "packageNameTemplate": "{{#if (equals component 'kubernetes')}}kubernetes/kubernetes{{else}}siderolabs/talos{{/if}}"
+      "packageNameTemplate": "{{#if (equals component 'kubernetes')}}kubernetes/kubernetes{{else}}siderolabs/talos{{/if}}",
+      "depNameTemplate": "{{component}} version"
     },
     {
       "customType": "regex",
@@ -123,7 +124,7 @@
         "mise/Dockerfile"
       ],
       "matchStrings": [
-        "ARG\\s+MISE_VERSION=(?<currentValue>[^\\s]+)"
+        "ARG\\s+MISE_VERSION=v(?<currentValue>[^\\s]+)"
       ],
       "datasourceTemplate": "github-releases",
       "packageNameTemplate": "jdx/mise"
