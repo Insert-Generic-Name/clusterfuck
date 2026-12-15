@@ -106,7 +106,7 @@
     },
     {
       "customType": "regex",
-      "description": "Allow Omni to upgrade cluster components",
+      "description": "Upgrade omni cluster components",
       "managerFilePatterns": [
         "omni/config/cluster.yaml"
       ],
