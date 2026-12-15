@@ -63,12 +63,6 @@
         ".mise": "project",
         "lifestyle": "java",
     },
-    "vs-kubernetes": {
-        "vs-kubernetes.kubeconfig": "./kubeconfig",
-        "vs-kubernetes.knownKubeconfigs": [
-            "./kubeconfig"
-        ]
-    },
     // Language configuration
     "files.associations": {
         "*.yaml.tmpl": "yaml",
