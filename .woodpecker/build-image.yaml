@@ -83,4 +83,4 @@ steps:
 
     backend_options:
       kubernetes:
-        serviceAccountName: ci-runner
+        serviceAccountName: ci-image-puller
