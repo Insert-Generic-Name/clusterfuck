@@ -3,10 +3,15 @@ kind: ServiceAccount
 metadata:
   name: ci-runner
 ---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ci-image-puller
+---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: ci-runner
+  name: ci-image-puller
 rules:
   - apiGroups: ["apps"]
     resources: ["daemonsets"]
@@ -15,12 +20,12 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: ci-runner
+  name: ci-image-puller
 subjects:
   - kind: ServiceAccount
-    name: ci-runner
+    name: ci-image-puller
     namespace: woodpecker
 roleRef:
   kind: Role
-  name: ci-runner
+  name: ci-image-puller
   apiGroup: rbac.authorization.k8s.io
