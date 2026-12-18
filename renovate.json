@@ -52,7 +52,7 @@
       ],
       "automerge": true
     },
-    // Area type
+    // Area types
     {
       "description": "Mise",
       "matchFileNames": [
@@ -80,7 +80,7 @@
       "addLabels": [
         "area/omni"
       ],
-      "automerge": false // Explicitly disable automerge for all omni related updates
+      "automerge": false // Disable automerge for all omni related updates
     }
   ],
   // Built-in managers
