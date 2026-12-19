@@ -13,10 +13,10 @@ variables:
     #     type: RuntimeDefault
     resources:
       requests:
-        memory: 500Mi
+        memory: 100Mi
         cpu: 1000m
       limits:
-        memory: 1000Mi
+        memory: 2000Mi
         cpu: 2000m
 
 when:
