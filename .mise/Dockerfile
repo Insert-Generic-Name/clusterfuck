@@ -12,7 +12,7 @@ RUN apk add --no-cache curl git && \
 
 WORKDIR /etc/mise
 
-COPY config.ci.toml mise.ci.lock .mise/
+COPY config.ci.toml mise.ci.lock .
 
 # Configures mise to target CI environment
 ENV MISE_ENV="ci"
