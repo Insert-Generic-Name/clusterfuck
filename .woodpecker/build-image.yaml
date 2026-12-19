@@ -39,6 +39,7 @@ steps:
     environment:
       DOCKER_CONFIG: /workspace/.docker
     commands:
+      - env
       - mkdir -p "$${DOCKER_CONFIG}" && chmod 700 "$${DOCKER_CONFIG}"
       - echo $${CI_FORGE_CREDENTIALS} | /kaniko/executor login $${CI_FORGE_HOST} -u $${CI_REPO_OWNER} --password-stdin
       - >
