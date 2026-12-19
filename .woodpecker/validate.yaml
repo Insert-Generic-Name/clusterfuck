@@ -30,6 +30,7 @@ steps:
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
     commands:
       - pwd
+      - env
       - ls -la
       - mise config ls
       - mise ls
