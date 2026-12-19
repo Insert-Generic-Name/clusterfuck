@@ -10,7 +10,7 @@ RUN apk add --no-cache curl git && \
     MISE_INSTALL_PATH="/usr/local/bin/mise" \
     MISE_VERSION=${MISE_VERSION} sh
 
-WORKDIR /mise
+WORKDIR /etc/mise
 
 COPY config.ci.toml mise.ci.lock .mise/
 
@@ -23,5 +23,6 @@ RUN addgroup -S -g 1000 mise && \
 
 USER mise
 
+# Prevents git refusing to operate due to dubious ownership
 RUN mise trust && mise install --locked --verbose && \
     git config --global --add safe.directory ${CI_WORKSPACE}
