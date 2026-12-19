@@ -1,16 +1,16 @@
 variables:
   - &backend_options
     serviceAccountName: ci-runner
-    securityContext:
-      allowPrivilegeEscalation: false
-      capabilities:
-        drop:
-          - ALL
-      runAsNonRoot: true
-      runAsUser: 1000
-      runAsGroup: 1000
-      seccompProfile:
-        type: RuntimeDefault
+    # securityContext:
+    #   allowPrivilegeEscalation: false
+    #   capabilities:
+    #     drop:
+    #       - ALL
+    #   runAsNonRoot: true
+    #   runAsUser: 1000
+    #   runAsGroup: 1000
+    #   seccompProfile:
+    #     type: RuntimeDefault
     resources:
       requests:
         memory: 500Mi
@@ -36,14 +36,7 @@ concurrency:
 steps:
   - name: Build & push image to registry
     image: ghcr.io/osscontainertools/kaniko:v1.29.3-debug@sha256:b9229ece04c20943b9e18b01d7d9872ad65dcc633681a5109022f65b545c02a9 # Main image lacks a shell
-    environment:
-      DOCKER_CONFIG: /workspace/.docker
     commands:
-      - pwd
-      - ls -la
-      - cd /
-      - ls -la
-      - mkdir -p "$${DOCKER_CONFIG}" && chmod 700 "$${DOCKER_CONFIG}"
       - echo $${CI_FORGE_CREDENTIALS} | /kaniko/executor login $${CI_FORGE_HOST} -u $${CI_REPO_OWNER} --password-stdin
       - >
         DOCKER_CONFIG=$${DIR}
