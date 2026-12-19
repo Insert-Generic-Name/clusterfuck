@@ -26,14 +26,6 @@ concurrency:
   limit: 3
 
 steps:
-  - name: test
-    image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
-    commands:
-      - pwd
-      - env
-      - ls -la
-      - mise config ls
-      - mise ls
   - depends_on: [] # Enable parallel execution
     name: Secret scan
     image: ${CI_FORGE_HOST}/${CI_REPO}/toolbox:latest
