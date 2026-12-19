@@ -39,7 +39,6 @@ steps:
     commands:
       - echo $${CI_FORGE_CREDENTIALS} | /kaniko/executor login $${CI_FORGE_HOST} -u $${CI_REPO_OWNER} --password-stdin
       - >
-        DOCKER_CONFIG=$${DIR}
         /kaniko/executor
         --dockerfile=.mise/Dockerfile
         --context=dir://$${CI_WORKSPACE}/.mise
