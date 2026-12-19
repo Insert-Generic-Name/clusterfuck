@@ -18,9 +18,9 @@ RUN addgroup -S -g 1000 mise && \
 
 USER mise
 
-# Configure which files can mise load
-ENV MISE_ENV="ci" \
-    MISE_IGNORED_CONFIG_PATHS=${CI_WORKSPACE}
+# Mise must ignore every config file in the source code when running CI jobs
+ENV MISE_IGNORED_CONFIG_PATHS=/woodpecker/src \
+    MISE_ENV="ci"
 
 # Prevents git refusing to operate due to dubious ownership
 RUN git config --global --add safe.directory ${CI_WORKSPACE} && \
