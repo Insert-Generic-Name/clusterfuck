@@ -27,7 +27,7 @@ spec:
       namespace: cert-manager
       source:
         url: oci://quay.io/jetstack/charts/cert-manager
-        tag: 1.21.0
+        tag: v1.22.0
 
     - name: envoy-gateway
       namespace: envoy-gateway-system
