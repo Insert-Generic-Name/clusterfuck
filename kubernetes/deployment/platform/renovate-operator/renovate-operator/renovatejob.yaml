@@ -5,7 +5,7 @@ metadata:
   namespace: renovate-operator
 spec:
   schedule: "0 * * * *"
-  image: renovate/renovate:44
+  image: renovate/renovate:45@sha256:cd8c4b60e1fd612ad9d571919d31b55c8c628c1535fb3bd3801a8a105cf25d51
   secretRef: "renovate-operator"
   provider:
     name: forgejo
