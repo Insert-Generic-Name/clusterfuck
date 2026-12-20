@@ -21,7 +21,7 @@ spec:
       namespace: external-secrets
       source:
         url: oci://ghcr.io/external-secrets/charts/external-secrets
-        tag: 2.8.0
+        tag: 3.0.0
 
     - name: cert-manager
       namespace: cert-manager
