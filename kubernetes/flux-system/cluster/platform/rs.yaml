@@ -63,7 +63,7 @@ spec:
       namespace: renovate-operator
       source:
         url: oci://ghcr.io/mogenius/helm-charts/renovate-operator
-        tag: 6.10.0
+        tag: 7.2.0
 
   resourcesTemplate: |
     ---
