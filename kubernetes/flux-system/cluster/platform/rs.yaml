@@ -130,7 +130,7 @@ spec:
     spec:
       wait: true
       interval: 5m
-      prune: << get inputs "prune" | default true >>
+      prune: << get inputs "prune" | default false >>
       deletionPolicy: WaitForTermination
       sourceRef:
         kind: OCIRepository
